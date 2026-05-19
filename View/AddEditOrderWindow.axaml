@@ -1,0 +1,74 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="500" d:DesignHeight="550"
+        x:Class="demo.AddEditOrderWindow"
+        Title="Добавление/Редактирование заказа"
+        WindowStartupLocation="CenterOwner"
+        MinWidth="450" MinHeight="500"
+        Icon="avares://demo/Assets/icon.ico">
+    
+    <StackPanel Margin="20" Spacing="10">
+        
+        <Button x:Name="BackButton" 
+                Content="◀ Назад" 
+                Background="#6A5ACD"
+                Foreground="White"
+                Click="BackButton_Click"
+                Width="100"
+                HorizontalAlignment="Left"
+                Margin="0,0,0,10"/>
+        
+        <!-- Номер заказа -->
+        <TextBlock Text="Номер заказа:" FontWeight="Bold"
+                   IsVisible="{Binding IsEditMode}"/>
+        <TextBox x:Name="OrderNumberBox" 
+                 IsVisible="{Binding IsEditMode}"
+                 IsReadOnly="True"/>
+        
+        <TextBlock Text="Детали заказа (артикул, кол-во):" FontWeight="Bold"/>
+        <TextBox x:Name="OrderDetailsBox" 
+                 Height="80" 
+                 TextWrapping="Wrap"
+                 Watermark="Например: А112Т4,2,G843H5,1"/>
+        
+        <TextBlock Text="Дата заказа:" FontWeight="Bold"/>
+        <DatePicker x:Name="OrderDatePicker"/>
+        
+        <TextBlock Text="ФИО клиента:" FontWeight="Bold"/>
+        <TextBox x:Name="UserFullNameBox"
+                 Watermark="Иванов Иван Иванович"/>
+        
+        <TextBlock Text="Код получения:" FontWeight="Bold"/>
+        <TextBox x:Name="PickupCodeBox" 
+                 Watermark="Код для получения заказа"/>
+        
+        <TextBlock Text="Статус заказа:" FontWeight="Bold"/>
+        <ComboBox x:Name="StatusBox" 
+                  ItemsSource="{Binding Statuses}"/>
+        
+        <TextBlock Text="Адрес пункта выдачи:" FontWeight="Bold"/>
+        <ComboBox x:Name="PickupPointBox" 
+                  ItemsSource="{Binding PickupPoints}"
+                  DisplayMemberBinding="{Binding Address}"/>
+        
+        <StackPanel Orientation="Horizontal" 
+                    Spacing="10" 
+                    HorizontalAlignment="Center" 
+                    Margin="0,20,0,0">
+            <Button x:Name="SaveButton" 
+                    Content="Сохранить" 
+                    Background="#4B0082"
+                    Foreground="White"
+                    Click="SaveButton_Click" 
+                    Width="100"/>
+            <Button x:Name="CancelButton" 
+                    Content="Отмена" 
+                    Background="#6A5ACD"
+                    Foreground="White"
+                    Click="CancelButton_Click" 
+                    Width="100"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
